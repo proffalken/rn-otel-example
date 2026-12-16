@@ -47,3 +47,7 @@ cd api && uv run pytest
 
 CI runs all of these, builds a debug APK, and starts the Compose stack to check
 that a request reaches the database.
+
+## Licence
+
+[MIT](LICENSE). It comes with no warranty: if it breaks, you get to keep both pieces.
