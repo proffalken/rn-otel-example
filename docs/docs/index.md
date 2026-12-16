@@ -1,5 +1,11 @@
 # OpenTelemetry in bare React Native
 
+!!! warning "Personal project, completely unsupported"
+    This example is a personal project. It is not a product, it is not
+    maintained on any schedule, and it is not supported, endorsed or reviewed
+    by any company or vendor, including any whose services it can send data
+    to. There is no warranty of any kind: use it at your own risk.
+
 This repository is a working example of OpenTelemetry in a bare React Native
 (React Native CLI) Android app. It has two parts:
 

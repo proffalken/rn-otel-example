@@ -1,5 +1,13 @@
 # OpenTelemetry in bare React Native
 
+> **This is a personal project, and it is completely unsupported.**
+> It is an example written to show one way of adding OpenTelemetry to a bare
+> React Native app. It is not a product, it is not maintained on any schedule,
+> and it is not supported, endorsed or reviewed by any company or vendor,
+> including any whose services it can send data to. There is no warranty of
+> any kind: read the code, test it yourself, and use it at your own risk.
+> Issues and pull requests may not be answered.
+
 A working example of OpenTelemetry in a bare React Native (React Native CLI)
 Android app, with a sample backend in Docker Compose.
 
