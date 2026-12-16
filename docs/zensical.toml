@@ -1,6 +1,9 @@
 [project]
 site_name = "OpenTelemetry in bare React Native"
 site_description = "A working example of OpenTelemetry in a bare React Native Android app, with a sample backend."
+site_url = "https://proffalken.github.io/rn-otel-example/"
+repo_url = "https://github.com/proffalken/rn-otel-example"
+repo_name = "proffalken/rn-otel-example"
 docs_dir = "docs"
 site_dir = "site"
 use_directory_urls = true

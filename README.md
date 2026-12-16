@@ -17,8 +17,10 @@ Android app, with a sample backend in Docker Compose.
   ANRs. Both report the same `session.id`.
 - **`docker-compose.yaml`**: an OpenTelemetry Collector, a FastAPI service and
   PostgreSQL. A tap in the app traces through the API into its SQL query.
-- **`docs/`**: the step-by-step guide, built with
-  [Zensical](https://zensical.org/): `cd docs && uv run --group docs zensical serve`.
+- **`docs/`**: the step-by-step guide, published at
+  **https://proffalken.github.io/rn-otel-example/**. Built with
+  [Zensical](https://zensical.org/); preview locally with
+  `cd docs && uv run --group docs zensical serve`.
 
 ## Quick start
 
