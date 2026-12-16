@@ -1,0 +1,58 @@
+# The backend for the React Native example: an OpenTelemetry Collector, a
+# sample API and its database. Start with: docker compose up --build
+# The app on a phone reaches these on your computer's LAN address.
+name: rn-otel-example
+
+services:
+  collector:
+    image: otel/opentelemetry-collector-contrib:0.167.0
+    command: ["--config=/etc/otelcol/${COLLECTOR_CONFIG:-config.yaml}"]
+    volumes:
+      - ./collector:/etc/otelcol:ro
+    environment:
+      OTLP_BACKEND_ENDPOINT: ${OTLP_BACKEND_ENDPOINT:-}
+      OTLP_BACKEND_AUTHORIZATION: ${OTLP_BACKEND_AUTHORIZATION:-}
+      DASH0_ENDPOINT: ${DASH0_ENDPOINT:-}
+      DASH0_AUTH_TOKEN: ${DASH0_AUTH_TOKEN:-}
+      DASH0_DATASET: ${DASH0_DATASET:-default}
+    ports:
+      - "4318:4318" # OTLP/HTTP: the app and the API send here
+      - "4317:4317" # OTLP/gRPC
+
+  db:
+    image: postgres:19-alpine
+    environment:
+      POSTGRES_USER: example
+      POSTGRES_PASSWORD: example # local demo only
+      POSTGRES_DB: example
+    volumes:
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+      - db-data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U example -d example"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  api:
+    build: ./api
+    depends_on:
+      db:
+        condition: service_healthy
+      collector:
+        condition: service_started
+    environment:
+      DATABASE_URL: postgresql://example:example@db:5432/example
+      OTEL_SERVICE_NAME: rn-otel-example-api
+      OTEL_RESOURCE_ATTRIBUTES: service.namespace=rn-otel-example,deployment.environment.name=development
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://collector:4318
+      OTEL_EXPORTER_OTLP_PROTOCOL: http/protobuf
+      OTEL_TRACES_EXPORTER: otlp
+      OTEL_METRICS_EXPORTER: otlp
+      OTEL_LOGS_EXPORTER: otlp
+      OTEL_PYTHON_LOGGING_AUTO_INSTRUMENTATION_ENABLED: "true"
+    ports:
+      - "${API_PORT:-8000}:8000" # set API_PORT in .env if 8000 is taken
+
+volumes:
+  db-data:

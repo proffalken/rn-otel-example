@@ -1,0 +1,11 @@
+[project]
+name = "rn-otel-example-docs"
+version = "0"
+description = "Documentation for the React Native OpenTelemetry example, built with Zensical."
+requires-python = ">=3.12"
+
+[tool.uv]
+package = false
+
+[dependency-groups]
+docs = ["zensical>=0.1.6,<0.2"]

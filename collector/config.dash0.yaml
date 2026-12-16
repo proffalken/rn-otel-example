@@ -1,0 +1,35 @@
+# As config.yaml, and also forwards everything to Dash0 (https://www.dash0.com).
+# Set DASH0_ENDPOINT, DASH0_AUTH_TOKEN and DASH0_DATASET in .env, and select it
+# with COLLECTOR_CONFIG=config.dash0.yaml.
+receivers:
+  otlp:
+    protocols:
+      http:
+        endpoint: 0.0.0.0:4318
+      grpc:
+        endpoint: 0.0.0.0:4317
+
+exporters:
+  debug:
+    verbosity: basic
+  otlp_http/dash0:
+    endpoint: ${env:DASH0_ENDPOINT}
+    headers:
+      Authorization: Bearer ${env:DASH0_AUTH_TOKEN}
+      # Without it, data goes to the dataset named "default".
+      Dash0-Dataset: ${env:DASH0_DATASET}
+    # Batching is done by the exporter's queue (the batch processor is deprecated).
+    sending_queue:
+      batch: {}
+
+service:
+  pipelines:
+    traces:
+      receivers: [otlp]
+      exporters: [debug, otlp_http/dash0]
+    metrics:
+      receivers: [otlp]
+      exporters: [debug, otlp_http/dash0]
+    logs:
+      receivers: [otlp]
+      exporters: [debug, otlp_http/dash0]

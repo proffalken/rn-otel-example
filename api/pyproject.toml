@@ -1,0 +1,28 @@
+[project]
+name = "rn-otel-api"
+version = "0.1.0"
+description = "Sample API for the React Native OpenTelemetry example"
+readme = "README.md"
+requires-python = ">=3.15"
+dependencies = [
+    "fastapi>=0.168.1",
+    "opentelemetry-distro>=0.67b1",
+    "opentelemetry-exporter-otlp-proto-http>=1.46.1",
+    "opentelemetry-instrumentation-fastapi>=0.67b1",
+    "opentelemetry-instrumentation-psycopg>=0.67b1",
+    "psycopg[binary,pool]>=3.3.10",
+    "uvicorn>=0.58.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[dependency-groups]
+dev = [
+    "httpx2>=2.18.1",
+    "pytest>=9.2.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,33 @@
+# As config.yaml, and also forwards everything to an OTLP/HTTP backend set in
+# .env (OTLP_BACKEND_ENDPOINT and OTLP_BACKEND_AUTHORIZATION). Selected by setting
+# COLLECTOR_CONFIG=config.otlp.yaml in .env.
+receivers:
+  otlp:
+    protocols:
+      http:
+        endpoint: 0.0.0.0:4318
+      grpc:
+        endpoint: 0.0.0.0:4317
+
+exporters:
+  debug:
+    verbosity: basic
+  otlp_http/backend:
+    endpoint: ${env:OTLP_BACKEND_ENDPOINT}
+    headers:
+      Authorization: ${env:OTLP_BACKEND_AUTHORIZATION}
+    # Batching is done by the exporter's queue (the batch processor is deprecated).
+    sending_queue:
+      batch: {}
+
+service:
+  pipelines:
+    traces:
+      receivers: [otlp]
+      exporters: [debug, otlp_http/backend]
+    metrics:
+      receivers: [otlp]
+      exporters: [debug, otlp_http/backend]
+    logs:
+      receivers: [otlp]
+      exporters: [debug, otlp_http/backend]

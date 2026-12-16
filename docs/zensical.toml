@@ -1,0 +1,41 @@
+[project]
+site_name = "OpenTelemetry in bare React Native"
+site_description = "A working example of OpenTelemetry in a bare React Native Android app, with a sample backend."
+docs_dir = "docs"
+site_dir = "site"
+use_directory_urls = true
+
+nav = [
+  { "Overview" = "index.md" },
+  { "Android app setup" = "android.md" },
+  { "Backend and collector" = "backend.md" },
+  { "iOS (not tested)" = "ios.md" },
+  { "Gotchas" = "gotchas.md" },
+]
+
+[project.theme]
+features = [
+  "navigation.instant",
+  "navigation.sections",
+  "navigation.top",
+  "toc.follow",
+  "content.code.copy",
+  "search.suggest",
+  "search.highlight",
+]
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: light)"
+scheme = "default"
+primary = "blue grey"
+accent = "blue"
+toggle.icon = "lucide/sun"
+toggle.name = "Switch to dark mode"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: dark)"
+scheme = "slate"
+primary = "blue grey"
+accent = "blue"
+toggle.icon = "lucide/moon"
+toggle.name = "Switch to light mode"
