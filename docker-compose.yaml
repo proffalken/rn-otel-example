@@ -51,6 +51,12 @@ services:
       OTEL_METRICS_EXPORTER: otlp
       OTEL_LOGS_EXPORTER: otlp
       OTEL_PYTHON_LOGGING_AUTO_INSTRUMENTATION_ENABLED: "true"
+    # Lets "docker compose up --wait" (and depends_on) wait until uvicorn answers.
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
     ports:
       - "${API_PORT:-8000}:8000" # set API_PORT in .env if 8000 is taken
 
